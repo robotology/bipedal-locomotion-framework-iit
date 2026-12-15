@@ -50,6 +50,7 @@ if(FRAMEWORK_COMPILE_YarpRobotLoggerDevice)
       YARP::YARP_os
       YARP::YARP_dev
       YARP::YARP_profiler
+      YARP::YARP_cv
       robometry::robometry
       trintrin::msgs
       BipedalLocomotion::TextLogging

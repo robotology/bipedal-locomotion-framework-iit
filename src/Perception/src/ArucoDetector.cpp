@@ -17,12 +17,13 @@ using namespace BipedalLocomotion::Conversions;
 
 #include <opencv2/core/version.hpp>
 #if CV_VERSION_MAJOR >= 5
+#include <opencv2/geometry.hpp>
 #include <opencv2/objdetect/aruco_detector.hpp>
 #include <opencv2/objdetect/aruco_dictionary.hpp>
 #else
 #include <opencv2/aruco.hpp>
-#endif
 #include <opencv2/calib3d.hpp>
+#endif
 #include <opencv2/core/eigen.hpp>
 #include <opencv2/imgproc.hpp>
 
