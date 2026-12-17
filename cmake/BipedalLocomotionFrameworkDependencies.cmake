@@ -81,6 +81,10 @@ blf_optional_find_package(OpenCV QUIET)
 checkandset_dependency(OpenCV)
 dependency_classifier(OpenCV IS_USED ${FRAMEWORK_USE_OpenCV} PUBLIC)
 
+if(FRAMEWORK_USE_YARP AND FRAMEWORK_USE_OpenCV)
+  find_package(YARP_cv QUIET)
+endif()
+
 blf_optional_find_package(PCL QUIET)
 checkandset_dependency(PCL)
 dependency_classifier(PCL IS_USED ${FRAMEWORK_USE_PCL} PUBLIC)
@@ -268,6 +272,10 @@ framework_dependent_option(FRAMEWORK_COMPILE_Camera
   "Compile camera-related libraries?" ON
   "FRAMEWORK_USE_OpenCV" OFF)
 
+if(FRAMEWORK_COMPILE_Camera AND FRAMEWORK_COMPILE_YarpImplementation AND TARGET YARP::YARP_cv)
+  dependency_classifier(YARP_cv IS_USED TRUE PUBLIC)
+endif()
+
 framework_dependent_option(FRAMEWORK_COMPILE_Pointcloud
   "Compile pointcloud-related libraries?" ON
   "FRAMEWORK_USE_PCL" OFF)
@@ -290,7 +298,7 @@ framework_dependent_option(FRAMEWORK_COMPILE_BalancingPositionControlApplication
 
 framework_dependent_option(FRAMEWORK_COMPILE_YarpRobotLoggerDevice
   "Do you want to generate and compile the YarpRobotLoggerDevice?" ON
-  "FRAMEWORK_COMPILE_RobotInterface;FRAMEWORK_COMPILE_YarpImplementation;FRAMEWORK_COMPILE_Camera;FRAMEWORK_COMPILE_YarpUtilities;FRAMEWORK_USE_robometry;FRAMEWORK_USE_trintrin" OFF)
+  "FRAMEWORK_COMPILE_RobotInterface;FRAMEWORK_COMPILE_YarpImplementation;FRAMEWORK_COMPILE_Camera;TARGET YARP::YARP_cv;FRAMEWORK_COMPILE_YarpUtilities;FRAMEWORK_USE_robometry;FRAMEWORK_USE_trintrin" OFF)
 
 framework_dependent_option(FRAMEWORK_COMPILE_JointTorqueControlDevice
   "Do you want to generate and compile the YarpRobotLoggerDevice?" ON
